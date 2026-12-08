@@ -1,1 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BISDAK PL IDE</title><link rel="stylesheet" href="style.css"></head><body><header><div><strong>BISDAK<span> PL</span></strong><small>Programming Language IDE</small></div><button id="tutorial">Tutorial</button></header><main><nav><button id="new">New</button><button id="open">Open</button><button id="save">Save</button><button id="sample">Example</button><button id="run" class="run">▶ Run (F5)</button><input type="file" id="file" hidden accept=".txt,.bisdak,text/plain"></nav><section class="workspace"><article><h2>Source editor <small>main.bisdak</small></h2><div class="editor"><pre id="lines" aria-hidden="true">1</pre><textarea id="source" aria-label="BISDAK source code" spellcheck="false" wrap="off"></textarea></div></article><article><h2>Results</h2><div class="tabs" role="group" aria-label="Output view"><button data-tab="output" class="active">Output</button><button data-tab="machine">Binary / Hex / Decimal</button><button data-tab="mips">MIPS64</button></div><pre id="result" tabindex="0">Run a program to see its results.</pre></article></section><footer id="status" role="status">Loading compiler…</footer></main><dialog id="help"><h2>BISDAK tutorial</h2><p>Begin with <code>sugod {</code> and finish with <code>} human</code>. Declare variables before statements. Use <code>numero</code> for integers, <code>karakter</code> for characters or strings, and <code>ipakita(expression);</code> to display a value. Arithmetic: + − * / and parentheses.</p><button id="close">Close</button></dialog><script src="app.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BISDAK PL IDE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <strong>BISDAK<span> PL</span></strong>
+            <small>Programming Language IDE</small>
+        </div>
+
+        <button id="tutorial">Tutorial & Example</button>
+    </header>
+
+    <main>
+
+        <nav>
+            <button id="run" class="run">▶ Run (F5)</button>
+        </nav>
+
+        <section class="workspace">
+
+            <!-- Source Code Editor -->
+            <article>
+                <h2>
+                    Source Editor
+                    <small>main.bisdak</small>
+                </h2>
+
+                <div class="editor">
+                    <pre id="lines" aria-hidden="true">1</pre>
+
+                    <textarea
+                        id="source"
+                        aria-label="BISDAK source code"
+                        spellcheck="false"
+                        wrap="off">
+                    </textarea>
+                </div>
+            </article>
+
+            <!-- Compilation Results -->
+            <article>
+                <h2>Results</h2>
+
+                <div class="tabs" role="group" aria-label="Output view">
+
+                    <button data-tab="output" class="active">
+                        Output
+                    </button>
+
+                    <button data-tab="machine">
+                        Binary / Hex / Decimal
+                    </button>
+
+                    <button data-tab="mips">
+                        MIPS64
+                    </button>
+
+                </div>
+
+                <pre id="result" tabindex="0">Run a program to see its results.</pre>
+
+            </article>
+
+        </section>
+
+        <footer id="status" role="status">
+            Loading compiler...
+        </footer>
+
+    </main>
+
+    <!-- Combined Tutorial and Example -->
+    <dialog id="help">
+
+        <h2>BISDAK Programming Language Tutorial</h2>
+
+        <p>
+            BISDAK is a Bisaya-based programming language
+            that supports variable declarations, assignments,
+            arithmetic operations, and output statements.
+        </p>
+
+        <h3>Program Structure</h3>
+
+        <p>
+            Every program begins with <code>sugod {</code>
+            and ends with <code>} human</code>.
+        </p>
+
+        <h3>Keywords</h3>
+
+        <ul>
+            <li><code>sugod</code> — Start of the program</li>
+            <li><code>human</code> — End of the program</li>
+            <li><code>numero</code> — Integer data type</li>
+            <li><code>karakter</code> — Character or string data type</li>
+            <li><code>ipakita</code> — Display a value</li>
+        </ul>
+
+        <h3>Arithmetic Operators</h3>
+
+        <p>
+            Addition (+), Subtraction (-),
+            Multiplication (*), and Division (/).
+        </p>
+
+        <p>
+            Declare variables before writing executable
+            statements. Each declaration and statement
+            must end with a semicolon.
+        </p>
+
+        <h3>Example Program</h3>
+
+        <pre id="example-code"></pre>
+
+        <h3>Expected Output</h3>
+
+        <pre>60
+A</pre>
+
+        <button id="sample">Try Example</button>
+        <button id="close">Close</button>
+
+    </dialog>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

@@ -1,1 +1,348 @@
-*{box-sizing:border-box}body{margin:0;background:#10151e;color:#e4eaf3;font:15px system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:20px 4%;border-bottom:1px solid #303b4b}header strong{font-size:24px;letter-spacing:1px}header span{color:#68d9ad}small{display:block;color:#9caabd;font-size:12px;font-weight:400}main{max-width:1500px;margin:auto;padding:20px 4%}nav,.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}button{background:#222d3d;color:inherit;border:1px solid #3b485b;border-radius:6px;padding:9px 13px;cursor:pointer}button:hover,button.active{background:#3b4c62}button:disabled{opacity:.5;cursor:wait}.run{background:#15714f;margin-left:auto}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{min-width:0;background:#151e2b;border:1px solid #344154;border-radius:8px;overflow:hidden}h2{font-size:15px;margin:0;padding:14px;border-bottom:1px solid #344154}h2 small{float:right}.editor{display:flex;height:520px}textarea,pre{font:14px/1.65 Consolas,monospace;tab-size:4}textarea{resize:none;flex:1;min-width:0;background:#111923;color:#e4eaf3;border:0;padding:12px;outline:none;white-space:pre;overflow:auto}#lines{margin:0;padding:12px 9px;color:#8190a5;text-align:right;overflow:hidden;min-width:40px;background:#151e2b}.tabs{padding:10px}#result{margin:0;padding:14px;overflow:auto;height:465px;white-space:pre}footer{padding:12px 0;color:#9caabd}dialog{background:#202b3a;color:#e4eaf3;border:1px solid #46566d;border-radius:10px;max-width:500px}dialog::backdrop{background:#0009}@media(max-width:850px){.workspace{grid-template-columns:1fr}.editor{height:350px}#result{height:300px}}
+
+/* Global settings */
+
+:root {
+    color-scheme: dark;
+    --background: #0f172a;
+    --panel: #1e293b;
+    --editor: #111827;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #34d399;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+
+/* Header */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+header strong {
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+header strong span {
+    color: var(--accent);
+}
+
+header small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* Buttons */
+
+button {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #334155;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Main workspace */
+
+main {
+    padding: 20px 28px;
+}
+
+nav {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.run {
+    background: #15803d;
+    border-color: #16a34a;
+    color: white;
+    font-weight: bold;
+    padding: 11px 24px;
+}
+
+.run:hover {
+    background: #16a34a;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 72vh;
+    min-height: 420px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+article h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 16px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+article h2 small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: normal;
+}
+
+
+/* Source code editor */
+
+.editor {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    background: var(--editor);
+    overflow: hidden;
+}
+
+#lines,
+#source {
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    margin: 0;
+    tab-size: 4;
+}
+
+#lines {
+    flex-shrink: 0;
+    width: 52px;
+    padding-right: 14px;
+    text-align: right;
+    color: #64748b;
+    background: var(--editor);
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+    user-select: none;
+}
+
+#source {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    border: none;
+    outline: none;
+    resize: none;
+    background: var(--editor);
+    color: var(--text);
+    caret-color: var(--accent);
+    overflow: auto;
+}
+
+
+/* Result tabs */
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+    background: transparent;
+    border-color: transparent;
+    font-size: 12px;
+}
+
+.tabs button:hover {
+    background: #334155;
+}
+
+.tabs button.active {
+    background: #334155;
+    color: var(--accent);
+    border-color: var(--border);
+}
+
+
+/* Compilation output */
+
+#result {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 18px;
+    background: var(--editor);
+    color: var(--text);
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow: auto;
+}
+
+
+/* Status bar */
+
+footer {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* Tutorial and example */
+
+dialog {
+    width: 650px;
+    max-width: 90vw;
+    max-height: 85vh;
+    padding: 26px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+dialog h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+dialog h3 {
+    margin-top: 24px;
+    font-size: 16px;
+    color: var(--accent);
+}
+
+dialog p,
+dialog li {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+dialog pre {
+    padding: 16px;
+    background: var(--editor);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+dialog code {
+    color: var(--accent);
+}
+
+dialog button {
+    margin-top: 10px;
+    margin-right: 6px;
+}
+
+#sample {
+    background: #15803d;
+    color: white;
+}
+
+#sample:hover {
+    background: #16a34a;
+}
+
+
+/* Scrollbars */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--editor);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+
+/* Mobile responsive layout */
+
+@media (max-width: 850px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    article {
+        height: 500px;
+    }
+
+    header {
+        padding: 16px;
+    }
+
+    header strong {
+        font-size: 21px;
+    }
+
+    main {
+        padding: 16px;
+    }
+}
